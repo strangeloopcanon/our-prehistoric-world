@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Prehistoric World</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="ui-screen">
+      <div class="menu-container">
+        <h1 class="game-title">Our Prehistoric World</h1>
+        <p class="game-subtitle">The Land of Sumsa</p>
+        <div class="menu-buttons">
+          <button id="btn-new-game" class="btn btn-primary">New Game</button>
+          <button id="btn-continue" class="btn btn-secondary">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Zoo HUD -->
+    <div id="zoo-hud" class="ui-screen hidden">
+      <div class="zoo-top-bar">
+        <div class="currency-display">
+          <span class="coin-icon">&#9733;</span>
+          <span id="zoo-coins">0</span>
+        </div>
+        <div class="creature-count">
+          Creatures: <span id="zoo-creature-count">0</span>
+        </div>
+      </div>
+      <div class="zoo-bottom-bar">
+        <button id="btn-fight" class="btn btn-danger">Fight!</button>
+        <button id="btn-packs" class="btn btn-primary">Packs</button>
+        <button id="btn-collection" class="btn btn-secondary">Collection</button>
+        <button id="btn-type-chart" class="btn btn-secondary">Types</button>
+      </div>
+    </div>
+
+    <!-- Fight Select -->
+    <div id="fight-select" class="ui-screen hidden">
+      <div class="panel fight-panel">
+        <h2>Choose Your Battle</h2>
+        <div id="fight-list" class="fight-list"></div>
+        <button id="btn-fight-back" class="btn btn-secondary">Back</button>
+      </div>
+    </div>
+
+    <!-- Battle HUD -->
+    <div id="battle-hud" class="ui-screen hidden">
+      <div class="battle-top">
+        <div class="battle-creature-info enemy-info">
+          <span class="creature-name" id="enemy-name">Enemy</span>
+          <span class="creature-level" id="enemy-level">Lv.1</span>
+          <div class="hp-bar-container">
+            <div class="hp-bar" id="enemy-hp-bar"></div>
+          </div>
+          <span class="hp-text" id="enemy-hp-text">100/100</span>
+        </div>
+      </div>
+      <div class="battle-middle">
+        <div class="battle-creature-info player-info">
+          <span class="creature-name" id="player-name">Player</span>
+          <span class="creature-level" id="player-level">Lv.1</span>
+          <div class="hp-bar-container">
+            <div class="hp-bar" id="player-hp-bar"></div>
+          </div>
+          <span class="hp-text" id="player-hp-text">100/100</span>
+        </div>
+      </div>
+      <div class="battle-bottom">
+        <div class="battle-log" id="battle-log"></div>
+        <div class="move-buttons" id="move-buttons"></div>
+        <div class="battle-actions">
+          <button id="btn-defend" class="btn btn-defend">Defend</button>
+          <button id="btn-switch" class="btn btn-secondary">Switch</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Battle Result -->
+    <div id="battle-result" class="ui-screen hidden">
+      <div class="overlay-backdrop"></div>
+      <div class="panel result-panel">
+        <h2 id="result-title">Victory!</h2>
+        <p id="result-message"></p>
+        <div id="result-rewards"></div>
+        <button id="btn-result-ok" class="btn btn-primary">OK</button>
+      </div>
+    </div>
+
+    <!-- Switch Creature -->
+    <div id="switch-panel" class="ui-screen hidden">
+      <div class="overlay-backdrop"></div>
+      <div class="panel switch-inner-panel">
+        <h2>Switch Creature</h2>
+        <div id="switch-list" class="creature-grid"></div>
+        <button id="btn-switch-cancel" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Pack Shop -->
+    <div id="pack-shop" class="ui-screen hidden">
+      <div class="panel pack-panel">
+        <h2>Pack Shop</h2>
+        <div class="pack-shop-coins">
+          <span class="coin-icon">&#9733;</span>
+          <span id="pack-shop-coins">0</span> coins
+        </div>
+        <div class="pack-list">
+          <div class="pack-card basic" data-pack="basic">
+            <h3>Basic Pack</h3>
+            <p class="pack-cost"><span class="coin-icon">&#9733;</span> 100</p>
+            <p class="pack-desc">Mostly common creatures</p>
+            <button class="btn btn-primary btn-buy-pack" data-pack="basic">Open</button>
+          </div>
+          <div class="pack-card premium" data-pack="premium">
+            <h3>Premium Pack</h3>
+            <p class="pack-cost"><span class="coin-icon">&#9733;</span> 300</p>
+            <p class="pack-desc">Better odds for rares</p>
+            <button class="btn btn-primary btn-buy-pack" data-pack="premium">Open</button>
+          </div>
+          <div class="pack-card legendary" data-pack="legendary">
+            <h3>Legendary Pack</h3>
+            <p class="pack-cost"><span class="coin-icon">&#9733;</span> 800</p>
+            <p class="pack-desc">The rarest of Sumsa</p>
+            <button class="btn btn-primary btn-buy-pack" data-pack="legendary">Open</button>
+          </div>
+        </div>
+        <button id="btn-pack-back" class="btn btn-secondary">Back</button>
+      </div>
+    </div>
+
+    <!-- Pack Reveal -->
+    <div id="pack-reveal" class="ui-screen hidden">
+      <div class="reveal-overlay">
+        <div class="reveal-content">
+          <h2 id="reveal-rarity" class="reveal-rarity">Common</h2>
+          <h3 id="reveal-name" class="reveal-name">Creature Name</h3>
+          <p id="reveal-type" class="reveal-type">Stone Type</p>
+          <div id="reveal-creature-container" class="reveal-creature-container"></div>
+          <button id="btn-reveal-ok" class="btn btn-primary">Awesome!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collection -->
+    <div id="collection-screen" class="ui-screen hidden">
+      <div class="panel collection-panel">
+        <h2>Your Collection</h2>
+        <div id="collection-grid" class="creature-grid"></div>
+        <button id="btn-collection-back" class="btn btn-secondary">Back</button>
+      </div>
+    </div>
+
+    <!-- Type Chart -->
+    <div id="type-chart-screen" class="ui-screen hidden">
+      <div class="overlay-backdrop"></div>
+      <div class="panel type-chart-panel">
+        <h2>Type Chart</h2>
+        <p class="type-chart-subtitle">Each type is strong against one and weak against another.</p>
+        <div class="type-cycle">
+          <div class="type-row">
+            <span class="type-badge type-stone">Stone</span>
+            <span class="type-arrow">beats</span>
+            <span class="type-badge type-storm">Storm</span>
+            <span class="type-arrow">beats</span>
+            <span class="type-badge type-tide">Tide</span>
+          </div>
+          <div class="type-row">
+            <span class="type-badge type-tide">Tide</span>
+            <span class="type-arrow">beats</span>
+            <span class="type-badge type-ember">Ember</span>
+            <span class="type-arrow">beats</span>
+            <span class="type-badge type-fern">Fern</span>
+          </div>
+          <div class="type-row">
+            <span class="type-badge type-fern">Fern</span>
+            <span class="type-arrow">beats</span>
+            <span class="type-badge type-stone">Stone</span>
+          </div>
+        </div>
+        <p class="type-chart-note">Super effective = 2x damage. Not very effective = 0.5x damage.</p>
+        <button id="btn-type-chart-close" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+
+    <!-- Creature Detail -->
+    <div id="creature-detail" class="ui-screen hidden">
+      <div class="overlay-backdrop"></div>
+      <div class="panel detail-panel">
+        <div class="detail-header">
+          <h2 id="detail-name">Creature</h2>
+          <span id="detail-rarity" class="detail-rarity">Common</span>
+        </div>
+        <p id="detail-description" class="detail-desc"></p>
+        <div class="detail-stats-grid">
+          <div class="detail-stat">
+            <span class="stat-label">Type</span>
+            <span id="detail-type" class="detail-type-badge"></span>
+          </div>
+          <div class="detail-stat">
+            <span class="stat-label">Level</span>
+            <span id="detail-level" class="stat-value"></span>
+          </div>
+          <div class="detail-stat">
+            <span class="stat-label">HP</span>
+            <span id="detail-hp" class="stat-value"></span>
+          </div>
+          <div class="detail-stat">
+            <span class="stat-label">Attack</span>
+            <span id="detail-atk" class="stat-value"></span>
+          </div>
+          <div class="detail-stat">
+            <span class="stat-label">Defense</span>
+            <span id="detail-def" class="stat-value"></span>
+          </div>
+          <div class="detail-stat">
+            <span class="stat-label">Speed</span>
+            <span id="detail-spd" class="stat-value"></span>
+          </div>
+        </div>
+        <div class="detail-xp-section">
+          <span class="stat-label">XP</span>
+          <div class="xp-bar-container">
+            <div class="xp-bar" id="detail-xp-bar"></div>
+          </div>
+          <span id="detail-xp-text" class="xp-text"></span>
+        </div>
+        <h3 class="detail-moves-title">Moves</h3>
+        <div id="detail-moves" class="detail-moves-list"></div>
+        <button id="btn-detail-close" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+
+    <!-- Floating damage numbers container -->
+    <div id="damage-numbers"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
